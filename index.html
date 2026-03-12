@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parametric Building Designer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <!-- 왼쪽 컨트롤 패널 -->
+        <div id="control-panel">
+            <h1>Parametric Designer</h1>
+            
+            <!-- 현재 형태 정보 -->
+            <div class="info-section">
+                <h2 id="current-type">Wave Facade</h2>
+                <p id="current-description">Sine function 기반으로 표면이 주기적으로 변형됨</p>
+            </div>
+
+            <!-- 형태 선택 -->
+            <div class="control-section">
+                <label for="shape-type">Facade Type:</label>
+                <select id="shape-type">
+                    <option value="wave">Wave Facade</option>
+                    <option value="twisted">Twisted Tower Skin</option>
+                    <option value="tapered">Tapered / Bulged Form</option>
+                    <option value="panelized">Panelized Facade</option>
+                    <option value="perforated">Perforated Skin</option>
+                </select>
+            </div>
+
+            <!-- 공통 파라미터 -->
+            <div class="control-section">
+                <h3>Building Dimensions</h3>
+                <label for="height" class="tooltip-label" data-tooltip="건축물의 높이를 조절합니다. 값이 클수록 더 높은 타워가 됩니다.">Height: <span id="height-value">10</span></label>
+                <input type="range" id="height" min="5" max="50" value="10" step="0.5">
+                
+                <label for="radius" class="tooltip-label" data-tooltip="건축물의 바닥 반지름을 조절합니다. 값이 클수록 더 넓은 기단부를 가집니다.">Base Radius: <span id="radius-value">5</span></label>
+                <input type="range" id="radius" min="2" max="15" value="5" step="0.1">
+            </div>
+
+            <!-- Wave Facade 파라미터 -->
+            <div class="control-section" id="wave-params">
+                <h3>Wave Parameters</h3>
+                <label for="amplitude" class="tooltip-label" data-tooltip="파도의 진폭을 조절합니다. 값이 클수록 외피의 변형이 더 크게 나타납니다. 0이면 평면 원통형이 됩니다.">Amplitude: <span id="amplitude-value">1.5</span></label>
+                <input type="range" id="amplitude" min="0" max="5" value="1.5" step="0.1">
+                
+                <label for="frequency" class="tooltip-label" data-tooltip="파도의 주파수를 조절합니다. 값이 클수록 파도가 더 자주 반복되어 세밀한 패턴이 됩니다.">Frequency: <span id="frequency-value">2</span></label>
+                <input type="range" id="frequency" min="0.5" max="10" value="2" step="0.1">
+                
+                <label for="phase" class="tooltip-label" data-tooltip="파도의 위상을 조절합니다. 파도 패턴의 시작 위치를 이동시켜 회전 효과를 만듭니다.">Phase: <span id="phase-value">0</span></label>
+                <input type="range" id="phase" min="0" max="6.28" value="0" step="0.1">
+                
+                <label for="wave-direction" class="tooltip-label" data-tooltip="파도의 방향을 선택합니다. Horizontal은 원주 방향, Vertical은 높이 방향으로 파도가 생깁니다.">Direction:</label>
+                <select id="wave-direction">
+                    <option value="horizontal">Horizontal</option>
+                    <option value="vertical">Vertical</option>
+                </select>
+            </div>
+
+            <!-- Twisted Tower 파라미터 -->
+            <div class="control-section" id="twisted-params" style="display: none;">
+                <h3>Twist Parameters</h3>
+                <label for="twist-amount" class="tooltip-label" data-tooltip="회전 강도를 조절합니다. 값이 클수록 위로 올라갈수록 더 많이 회전합니다. 0이면 회전하지 않습니다.">Twist Amount: <span id="twist-amount-value">2</span></label>
+                <input type="range" id="twist-amount" min="0" max="10" value="2" step="0.1">
+                
+                <label for="twist-height" class="tooltip-label" data-tooltip="회전이 적용되는 높이를 조절합니다. 이 값이 건축물 높이보다 작으면 일부만 회전합니다.">Twist Height: <span id="twist-height-value">20</span></label>
+                <input type="range" id="twist-height" min="5" max="50" value="20" step="0.5">
+            </div>
+
+            <!-- Tapered/Bulged 파라미터 -->
+            <div class="control-section" id="tapered-params" style="display: none;">
+                <h3>Taper/Bulge Parameters</h3>
+                <label for="taper-amount" class="tooltip-label" data-tooltip="위로 갈수록 가늘어지는 정도를 조절합니다. 0이면 일정한 두께, 1이면 꼭대기가 가장 가늘어집니다.">Taper Amount: <span id="taper-amount-value">0.5</span></label>
+                <input type="range" id="taper-amount" min="0" max="1" value="0.5" step="0.05">
+                
+                <label for="bulge-intensity" class="tooltip-label" data-tooltip="중간 부분이 부풀어오르는 강도를 조절합니다. 값이 클수록 더 크게 부풀어오릅니다. 0이면 부풀어오름 효과가 없습니다.">Bulge Intensity: <span id="bulge-intensity-value">0</span></label>
+                <input type="range" id="bulge-intensity" min="0" max="3" value="0" step="0.1">
+                
+                <label for="bulge-position" class="tooltip-label" data-tooltip="부풀어오름이 발생하는 위치를 조절합니다. 0은 바닥, 0.5는 중간, 1은 꼭대기입니다.">Bulge Position: <span id="bulge-position-value">0.5</span></label>
+                <input type="range" id="bulge-position" min="0" max="1" value="0.5" step="0.05">
+            </div>
+
+            <!-- Panelized Facade 파라미터 -->
+            <div class="control-section" id="panelized-params" style="display: none;">
+                <h3>Panel Parameters</h3>
+                <label for="panel-u" class="tooltip-label" data-tooltip="원주 방향(U 방향)의 패널 개수를 조절합니다. 값이 클수록 더 많은 패널로 분할됩니다.">Panel Count U: <span id="panel-u-value">8</span></label>
+                <input type="range" id="panel-u" min="2" max="20" value="8" step="1">
+                
+                <label for="panel-v" class="tooltip-label" data-tooltip="높이 방향(V 방향)의 패널 개수를 조절합니다. 값이 클수록 더 많은 층으로 분할됩니다.">Panel Count V: <span id="panel-v-value">10</span></label>
+                <input type="range" id="panel-v" min="2" max="30" value="10" step="1">
+                
+                <label for="extrusion-depth" class="tooltip-label" data-tooltip="각 패널이 밖으로 돌출되는 깊이를 조절합니다. 값이 클수록 패널이 더 많이 돌출됩니다.">Extrusion Depth: <span id="extrusion-depth-value">0.2</span></label>
+                <input type="range" id="extrusion-depth" min="0" max="1" value="0.2" step="0.05">
+                
+                <label for="panel-gap" class="tooltip-label" data-tooltip="패널 사이의 간격을 조절합니다. 값이 클수록 패널 사이의 틈이 넓어집니다.">Panel Gap: <span id="panel-gap-value">0.1</span></label>
+                <input type="range" id="panel-gap" min="0" max="0.5" value="0.1" step="0.01">
+            </div>
+
+            <!-- Perforated Skin 파라미터 -->
+            <div class="control-section" id="perforated-params" style="display: none;">
+                <h3>Perforation Parameters</h3>
+                <label for="opening-size" class="tooltip-label" data-tooltip="개구부의 크기를 조절합니다. 값이 클수록 더 큰 구멍이 생기고, 작을수록 작은 구멍이 생깁니다.">Opening Size: <span id="opening-size-value">0.3</span></label>
+                <input type="range" id="opening-size" min="0.1" max="0.8" value="0.3" step="0.05">
+                
+                <label for="repetition" class="tooltip-label" data-tooltip="개구부 패턴의 반복 횟수를 조절합니다. 값이 클수록 더 많은 개구부가 반복되어 나타납니다.">Repetition: <span id="repetition-value">5</span></label>
+                <input type="range" id="repetition" min="2" max="15" value="5" step="1">
+                
+                <label for="perforation-depth" class="tooltip-label" data-tooltip="개구부가 안쪽으로 들어가는 깊이를 조절합니다. 값이 클수록 구멍이 더 깊게 파입니다.">Perforation Depth: <span id="perforation-depth-value">0.3</span></label>
+                <input type="range" id="perforation-depth" min="0" max="1" value="0.3" step="0.05">
+            </div>
+
+            <!-- 시각화 옵션 -->
+            <div class="control-section">
+                <h3>Display Options</h3>
+                <label class="tooltip-label" data-tooltip="와이어프레임 모드를 켜면 표면의 구조선만 표시됩니다. 형태의 구조를 파악하는 데 유용합니다.">
+                    <input type="checkbox" id="wireframe"> Wireframe
+                </label>
+                <label class="tooltip-label" data-tooltip="투명 모드를 켜면 건축물이 반투명하게 표시되어 내부 구조를 볼 수 있습니다.">
+                    <input type="checkbox" id="transparent"> Transparent
+                </label>
+                <label class="tooltip-label" data-tooltip="자동 회전을 켜면 건축물이 자동으로 회전하여 모든 각도에서 형태를 관찰할 수 있습니다.">
+                    <input type="checkbox" id="auto-rotate"> Auto Rotate
+                </label>
+            </div>
+
+            <!-- Preset 버튼 -->
+            <div class="control-section">
+                <h3>Presets</h3>
+                <button id="preset-gaudi" class="tooltip-label" data-tooltip="안토니 가우디 스타일의 유기적인 형태. Tapered/Bulged 형태를 사용하여 중간 부분이 부풀어오르는 곡선형 외피를 만듭니다. 높이 25, 반지름 6, Bulge Intensity 2.5로 설정됩니다.">Gaudi-like</button>
+                <button id="preset-zaha" class="tooltip-label" data-tooltip="자하 하디드 스타일의 유동적인 형태. Twisted Tower 형태를 사용하여 위로 올라갈수록 회전하는 나선형 외피를 만듭니다. 높이 30, Twist Amount 3.5로 설정됩니다.">Zaha-like</button>
+                <button id="preset-simple" class="tooltip-label" data-tooltip="단순한 원통형 타워. 최소한의 변형만 적용된 깔끔한 형태입니다. 높이 10, 반지름 5, Taper Amount 0.1로 설정됩니다.">Simple Tower</button>
+                <button id="preset-louver" class="tooltip-label" data-tooltip="루버(Louver) 스타일의 수평 패널 외피. Panelized Facade 형태를 사용하여 많은 수의 패널로 분할된 외피를 만듭니다. 높이 25, Panel U 16, Panel V 20으로 설정됩니다.">Louver Skin</button>
+            </div>
+
+            <!-- Reset 버튼 -->
+            <div class="control-section">
+                <button id="reset-btn" class="reset-button">Reset to Default</button>
+            </div>
+
+            <!-- Footer -->
+            <div id="footer">
+                <p>Made by <a href="https://hyowonwang.netlify.app" target="_blank" rel="noopener noreferrer">Hyowon Wang</a></p>
+            </div>
+        </div>
+
+        <!-- 3D 뷰어 영역 -->
+        <div id="viewer-container">
+            <canvas id="canvas"></canvas>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

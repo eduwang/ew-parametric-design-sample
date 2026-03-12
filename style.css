@@ -1,0 +1,377 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+#container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 컨트롤 패널 스타일 */
+#control-panel {
+    width: 350px;
+    background: #2a2a2a;
+    padding: 20px;
+    padding-bottom: 0;
+    overflow-y: auto;
+    border-right: 2px solid #3a3a3a;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+#control-panel h1 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #4a9eff;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #3a3a3a;
+}
+
+.info-section {
+    background: #333;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4a9eff;
+}
+
+.info-section h2 {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    color: #4a9eff;
+}
+
+.info-section p {
+    font-size: 0.9em;
+    color: #b0b0b0;
+    line-height: 1.4;
+}
+
+.control-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #252525;
+    border-radius: 8px;
+    border: 1px solid #3a3a3a;
+}
+
+.control-section h3 {
+    font-size: 1em;
+    margin-bottom: 15px;
+    color: #6ab7ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85em;
+}
+
+.control-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: #d0d0d0;
+}
+
+.control-section input[type="range"] {
+    width: 100%;
+    margin-bottom: 15px;
+    height: 6px;
+    background: #3a3a3a;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.control-section input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #4a9eff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.control-section input[type="range"]::-webkit-slider-thumb:hover {
+    background: #6ab7ff;
+}
+
+.control-section input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #4a9eff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.control-section input[type="range"]::-moz-range-thumb:hover {
+    background: #6ab7ff;
+}
+
+.control-section select {
+    width: 100%;
+    padding: 8px;
+    background: #3a3a3a;
+    color: #e0e0e0;
+    border: 1px solid #4a4a4a;
+    border-radius: 4px;
+    font-size: 0.9em;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.control-section select:hover {
+    background: #404040;
+}
+
+.control-section select:focus {
+    outline: none;
+    border-color: #4a9eff;
+}
+
+.control-section input[type="checkbox"] {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #4a9eff;
+}
+
+.control-section button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #3a3a3a;
+    color: #e0e0e0;
+    border: 1px solid #4a4a4a;
+    border-radius: 4px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-section button:hover {
+    background: #4a4a4a;
+    border-color: #4a9eff;
+    transform: translateY(-1px);
+}
+
+.control-section button:active {
+    transform: translateY(0);
+}
+
+.reset-button {
+    background: #5a1a1a !important;
+    border-color: #7a2a2a !important;
+}
+
+.reset-button:hover {
+    background: #6a2a2a !important;
+    border-color: #9a3a3a !important;
+}
+
+/* 3D 뷰어 영역 */
+#viewer-container {
+    flex: 1;
+    position: relative;
+    background: #0a0a0a;
+}
+
+#canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 스크롤바 스타일링 */
+#control-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+#control-panel::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+#control-panel::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 4px;
+}
+
+#control-panel::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}
+
+/* Footer 스타일 */
+#footer {
+    margin-top: auto;
+    padding: 20px 15px;
+    text-align: center;
+    border-top: 1px solid #3a3a3a;
+    background: #252525;
+}
+
+#footer p {
+    margin: 0;
+    font-size: 0.85em;
+    color: #b0b0b0;
+}
+
+#footer a {
+    color: #4a9eff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+#footer a:hover {
+    color: #6ab7ff;
+    text-decoration: underline;
+}
+
+/* 툴팁 스타일 */
+.tooltip-label {
+    position: relative;
+    cursor: help;
+}
+
+/* Label용 툴팁 (왼쪽 정렬) */
+.tooltip-label:not(button)::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 0.85em;
+    line-height: 1.4;
+    border-radius: 6px;
+    border: 1px solid #4a9eff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    white-space: normal;
+    width: 280px;
+    max-width: calc(100vw - 100px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(5px);
+    word-wrap: break-word;
+}
+
+.tooltip-label:not(button):hover::before {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.tooltip-label:not(button)::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    bottom: 100%;
+    margin-bottom: 2px;
+    border: 6px solid transparent;
+    border-top-color: #4a9eff;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(5px);
+}
+
+.tooltip-label:not(button):hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Button용 툴팁 (중앙 정렬) */
+.tooltip-label button::before,
+button.tooltip-label::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    bottom: 100%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 0.85em;
+    line-height: 1.4;
+    border-radius: 6px;
+    border: 1px solid #4a9eff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    white-space: normal;
+    width: 280px;
+    max-width: calc(100vw - 100px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    word-wrap: break-word;
+}
+
+.tooltip-label button:hover::before,
+button.tooltip-label:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.tooltip-label button::after,
+button.tooltip-label::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    bottom: 100%;
+    margin-bottom: 2px;
+    border: 6px solid transparent;
+    border-top-color: #4a9eff;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tooltip-label button:hover::after,
+button.tooltip-label:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    #container {
+        flex-direction: column;
+    }
+    
+    #control-panel {
+        width: 100%;
+        height: 40vh;
+        border-right: none;
+        border-bottom: 2px solid #3a3a3a;
+    }
+    
+    #viewer-container {
+        height: 60vh;
+    }
+    
+    .tooltip-label::before {
+        width: 250px;
+        font-size: 0.8em;
+    }
+}
